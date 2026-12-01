@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -133,7 +134,7 @@ Item {
             width: parent.width
             spacing: Theme.spacingM
 
-            DankIcon {
+            DIcon {
                 name: root.iconName
                 size: 22
                 anchors.verticalCenter: labelCol.verticalCenter
@@ -171,7 +172,7 @@ Item {
                 anchors.verticalCenter: labelCol.verticalCenter
                 visible: root.value !== root.defaultValue
 
-                DankActionButton {
+                DActionButton {
                     anchors.centerIn: parent
                     buttonSize: 32
                     iconName: "restart_alt"
@@ -184,12 +185,12 @@ Item {
             }
         }
 
-        // Line 2: DankSlider + Small Input Box on right end of slider
+        // Line 2: DSlider + Small Input Box on right end of slider
         Row {
             width: parent.width
             spacing: Theme.spacingM
 
-            DankSlider {
+            DSlider {
                 id: slider
                 width: parent.width - smallBox.width - Theme.spacingM
                 anchors.verticalCenter: smallBox.verticalCenter

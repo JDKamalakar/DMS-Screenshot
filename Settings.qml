@@ -8,6 +8,7 @@ import qs.Widgets
 import qs.Modules.Plugins
 import qs.Services
 import QtCore
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -81,7 +82,7 @@ PluginSettings {
         spacing: Theme.spacingXS
         leftPadding: Theme.spacingM
 
-        DankIcon {
+        DIcon {
             name: iconName
             size: 16
             color: Theme.primary
@@ -144,7 +145,7 @@ PluginSettings {
                 Layout.alignment: Qt.AlignVCenter
                 Behavior on color { ColorAnimation { duration: 150 } }
 
-                DankIcon {
+                DIcon {
                     name: toggleCard.iconName
                     size: 18
                     color: toggle.checked ? Theme.primary : Theme.surfaceVariantText
@@ -174,7 +175,7 @@ PluginSettings {
                 }
             }
 
-            DankToggle {
+            DToggle {
                 id: toggle
                 Layout.alignment: Qt.AlignVCenter
                 onToggled: {
@@ -230,7 +231,7 @@ PluginSettings {
                     color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.15)
                     Layout.alignment: Qt.AlignVCenter
 
-                    DankIcon {
+                    DIcon {
                         name: pathCard.iconName
                         size: 18
                         color: Theme.primary
@@ -257,7 +258,7 @@ PluginSettings {
                 }
             }
 
-            DankTextField {
+            DTextField {
                 id: textField
                 width: parent.width
                 placeholderText: pathCard.placeholder
@@ -328,7 +329,7 @@ PluginSettings {
                                 width: 32; height: 32; radius: 16
                                 color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.15)
                                 Layout.alignment: Qt.AlignVCenter
-                                DankIcon { name: "camera"; size: 18; color: Theme.primary; anchors.centerIn: parent }
+                                DIcon { name: "camera"; size: 18; color: Theme.primary; anchors.centerIn: parent }
                             }
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2
@@ -407,7 +408,7 @@ PluginSettings {
                                 width: 32; height: 32; radius: 16
                                 color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.15)
                                 Layout.alignment: Qt.AlignVCenter
-                                DankIcon { name: "schedule"; size: 18; color: Theme.primary; anchors.centerIn: parent }
+                                DIcon { name: "schedule"; size: 18; color: Theme.primary; anchors.centerIn: parent }
                             }
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2
@@ -478,7 +479,7 @@ PluginSettings {
                                 width: 32; height: 32; radius: 16
                                 color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.15)
                                 Layout.alignment: Qt.AlignVCenter
-                                DankIcon { name: "image"; size: 18; color: Theme.primary; anchors.centerIn: parent }
+                                DIcon { name: "image"; size: 18; color: Theme.primary; anchors.centerIn: parent }
                             }
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 2

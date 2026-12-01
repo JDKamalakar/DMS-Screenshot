@@ -4,6 +4,7 @@
     "description": "Control DMS screenshot actions from the Widget & Control Center",
     "category": "utilities",
     "version": "1.7.1",
+    "requires_dms": ">=2.0.0",
     "author": "JDKamalakar",
     "icon": "screenshot_region",
     "type": "widget",
