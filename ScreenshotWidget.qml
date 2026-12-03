@@ -8,6 +8,7 @@ import qs.Modules.Plugins
 import QtQuick.Layouts
 import QtCore
 import QtQuick.Controls
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -265,7 +266,7 @@ PluginComponent {
 
     // -- CC Detail Settings -------------------------------------------------------------
     ccDetailContent: Component {
-        DankFlickable {
+        DFlickable {
             id: ccFlickable
             width: parent.width
             height: parent.height
@@ -305,7 +306,7 @@ PluginComponent {
                     Rectangle {
                         width: 42; height: 42; radius: width / 2
                         color: Theme.withAlpha(Theme.primary, 0.2)
-                        DankIcon { name: "screenshot_region"; size: 24; color: Theme.surfaceText; anchors.centerIn: parent }
+                        DIcon { name: "screenshot_region"; size: 24; color: Theme.surfaceText; anchors.centerIn: parent }
                     }
                     Column {
                         Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter; spacing: 0
@@ -371,7 +372,7 @@ PluginComponent {
                             anchors.centerIn: parent
                             spacing: Theme.spacingS
                             
-                            DankIcon {
+                            DIcon {
                                 id: captureBtnIconCC
                                 name: "screenshot_region"
                                 size: 18
@@ -397,7 +398,7 @@ PluginComponent {
                             }
                         }
 
-                        DankRipple {
+                        DRipple {
                             id: captureRippleCC
                             rippleColor: Theme.surfaceText
                             cornerRadius: Theme.cornerRadius
@@ -513,7 +514,7 @@ PluginComponent {
                         Rectangle {
                             width: 42; height: 42; radius: width / 2
                             color: Theme.withAlpha(Theme.primary, 0.2)
-                            DankIcon { name: "screenshot_region"; size: 24; color: Theme.surfaceText; anchors.centerIn: parent }
+                            DIcon { name: "screenshot_region"; size: 24; color: Theme.surfaceText; anchors.centerIn: parent }
                         }
                         Column {
                             Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter; spacing: 0
@@ -578,7 +579,7 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: Theme.spacingS
                                 
-                                DankIcon {
+                                DIcon {
                                     id: captureBtnIconPop
                                     name: "screenshot_region"
                                     size: 18
@@ -604,7 +605,7 @@ PluginComponent {
                                 }
                             }
 
-                            DankRipple {
+                            DRipple {
                                 id: captureRipplePop
                                 rippleColor: Theme.surfaceText
                                 cornerRadius: Theme.cornerRadius
@@ -669,7 +670,7 @@ PluginComponent {
     horizontalBarPill: Component {
         Row {
             spacing: Theme.spacingS
-            DankIcon {
+            DIcon {
                 name: "screenshot_region"
                 size: Theme.barIconSize(root.barThickness, -4)
                 color: Theme.widgetIconColor
@@ -681,7 +682,7 @@ PluginComponent {
     verticalBarPill: Component {
         Column {
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 name: "screenshot_region"
                 size: Theme.barIconSize(root.barThickness, -4)
                 color: Theme.widgetIconColor

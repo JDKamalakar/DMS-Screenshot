@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -91,7 +92,7 @@ Item {
             wrapMode: Text.WordWrap
         }
 
-        DankDropdown {
+        DDropdown {
             id: dropdown
             width: parent.width
             compactMode: true

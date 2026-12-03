@@ -5,6 +5,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Widgets
 import qs.Services
+import qs.DCommon.Widgets
 
 Column {
     id: root
@@ -64,7 +65,7 @@ Column {
                 anchors.left: parent.left; anchors.right: parent.right
                 anchors.leftMargin: 4; anchors.rightMargin: 4
                 spacing: Theme.spacingXS
-                DankIcon { name: "camera"; size: 14; color: Theme.surfaceText }
+                DIcon { name: "camera"; size: 14; color: Theme.surfaceText }
                 StyledText { text: "Capture Mode"; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Bold; color: Theme.surfaceText; Layout.fillWidth: true }
             }
 
@@ -153,11 +154,11 @@ Column {
                         }
                     }
 
-                    DankRipple { id: modeRipple; anchors.fill: parent; cornerRadius: modeBg.tlrAnim; rippleColor: Theme.primary }
+                    DRipple { id: modeRipple; anchors.fill: parent; cornerRadius: modeBg.tlrAnim; rippleColor: Theme.primary }
 
                     RowLayout {
                         anchors.fill: parent; anchors.leftMargin: Theme.spacingM; anchors.rightMargin: Theme.spacingM; spacing: Theme.spacingS
-                        DankIcon { 
+                        DIcon { 
                             name: modelData.ic
                             color: isSelected ? Theme.primary : Theme.surfaceVariantText
                             size: 18
@@ -170,7 +171,7 @@ Column {
                             Layout.fillWidth: true 
                             Behavior on color { ColorAnimation { duration: 150 } }
                         }
-                        DankIcon { 
+                        DIcon { 
                             name: "check_circle"; size: 16; color: Theme.primary
                             scale: isSelected ? 1.0 : 0.0
                             opacity: isSelected ? 1.0 : 0.0
@@ -219,7 +220,7 @@ Column {
                 anchors.left: parent.left; anchors.right: parent.right
                 anchors.leftMargin: 4; anchors.rightMargin: 4
                 spacing: Theme.spacingXS
-                DankIcon { name: "settings"; size: 14; color: Theme.surfaceText }
+                DIcon { name: "settings"; size: 14; color: Theme.surfaceText }
                 StyledText { text: "Options"; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Bold; color: Theme.surfaceText; Layout.fillWidth: true }
             }
 
@@ -344,14 +345,14 @@ Column {
                         }
                     }
 
-                    DankRipple { id: optRipple; anchors.fill: parent; cornerRadius: optBg.tlrAnim; rippleColor: Theme.primary; visible: modelData.type === "toggle" }
+                    DRipple { id: optRipple; anchors.fill: parent; cornerRadius: optBg.tlrAnim; rippleColor: Theme.primary; visible: modelData.type === "toggle" }
 
                     RowLayout {
                         anchors.fill: parent; anchors.leftMargin: Theme.spacingM; anchors.rightMargin: Theme.spacingM; spacing: Theme.spacingS
                         visible: modelData.type === "toggle"
-                        DankIcon { name: modelData.i; color: Theme.surfaceVariantText; size: 18 }
+                        DIcon { name: modelData.i; color: Theme.surfaceVariantText; size: 18 }
                         StyledText { text: modelData.t; color: Theme.surfaceText; font.pixelSize: Theme.fontSizeSmall; Layout.fillWidth: true }
-                        DankToggle { 
+                        DToggle { 
                             scale: 0.85
                             checked: root[modelData.k]
                             onClicked: { root[modelData.k] = checked; root.saveSetting(modelData.k, checked); }
@@ -364,7 +365,7 @@ Column {
                         visible: modelData.type === "format"
                         RowLayout {
                             Layout.fillWidth: true; spacing: Theme.spacingS
-                            DankIcon { name: modelData.i; color: Theme.surfaceVariantText; size: 18 }
+                            DIcon { name: modelData.i; color: Theme.surfaceVariantText; size: 18 }
                             StyledText { text: modelData.t; color: Theme.surfaceText; font.pixelSize: Theme.fontSizeSmall; Layout.fillWidth: true }
                         }
                         RowLayout {
@@ -445,7 +446,7 @@ Column {
                                         color: isSelected ? Theme.primary : Theme.surfaceText
                                         Behavior on color { ColorAnimation { duration: 150 } }
                                     }
-                                    DankRipple { id: btnRipple; anchors.fill: parent; cornerRadius: btnBg.tlrAnim; rippleColor: Theme.primary }
+                                    DRipple { id: btnRipple; anchors.fill: parent; cornerRadius: btnBg.tlrAnim; rippleColor: Theme.primary }
                                     MouseArea {
                                         id: btnMouseArea
                                         anchors.fill: parent
@@ -467,7 +468,7 @@ Column {
                         visible: modelData.type === "delay"
                         RowLayout {
                             Layout.fillWidth: true; spacing: Theme.spacingS
-                            DankIcon { name: modelData.i; color: Theme.surfaceVariantText; size: 18 }
+                            DIcon { name: modelData.i; color: Theme.surfaceVariantText; size: 18 }
                             StyledText { text: modelData.t; color: Theme.surfaceText; font.pixelSize: Theme.fontSizeSmall; Layout.fillWidth: true }
                         }
                         RowLayout {
@@ -549,7 +550,7 @@ Column {
                                         color: isSelected ? Theme.primary : Theme.surfaceText
                                         Behavior on color { ColorAnimation { duration: 150 } }
                                     }
-                                    DankRipple { id: btnRipple; anchors.fill: parent; cornerRadius: btnBg.tlrAnim; rippleColor: Theme.primary }
+                                    DRipple { id: btnRipple; anchors.fill: parent; cornerRadius: btnBg.tlrAnim; rippleColor: Theme.primary }
                                     MouseArea {
                                         id: btnMouseArea
                                         anchors.fill: parent
@@ -571,10 +572,10 @@ Column {
                         visible: modelData.type === "pathField" || modelData.type === "qualityField" || modelData.type === "pipeField" || modelData.type === "scrollInterval" || modelData.type === "outputField"
                         RowLayout {
                             Layout.fillWidth: true; spacing: Theme.spacingS
-                            DankIcon { name: modelData.i; color: Theme.surfaceVariantText; size: 18 }
+                            DIcon { name: modelData.i; color: Theme.surfaceVariantText; size: 18 }
                             StyledText { text: modelData.t; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText; Layout.fillWidth: true }
                         }
-                        DankTextField {
+                        DTextField {
                             Layout.fillWidth: true; height: 28
                             font.pixelSize: Theme.fontSizeSmall
                             text: {
